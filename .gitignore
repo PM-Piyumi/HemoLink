@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Secrets 
+.env
+.env.*
+
+# Build output
+dist/
+build/
+coverage/
+
+# Uploaded medical files 
+uploads/
+
+# Logs & editor/OS files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
