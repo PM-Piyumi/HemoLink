@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import './App.css'
 import Login from './pages/Login'
+import Register from './pages/Register'
+import DonorRegister from './pages/DonorRegister'
+import HospitalRegister from './pages/HospitalRegister'
 
 function App() {
   // දැනට ඉන්නේ මොන page එකේද කියලා මතක තියාගන්නවා (මුලින්ම 'home')
@@ -9,6 +12,7 @@ function App() {
   return (
     <div className="container">
       {/* උඩින්ම තියෙන Navigation Bar එක */}
+      {currentPage !== 'register' && (
       <nav className="navbar">
         <h1 className="logo" style={{ cursor: 'pointer' }} onClick={() => setCurrentPage('home')}>
           🩸 HemoLink
@@ -17,10 +21,13 @@ function App() {
           <button className="btn-outline" onClick={() => setCurrentPage('login')}>
             Login
           </button>
-          <button className="btn-primary">Register as Donor</button>
+          <button className="btn-primary"
+            onClick={() => setCurrentPage('register')}
+            >
+            Register as Donor</button>
         </div>
       </nav>
-
+      )}
       {/* currentPage එක 'home' නම් Home page එක පෙන්වනවා */}
       {currentPage === 'home' && (
         <header className="hero">
@@ -35,9 +42,36 @@ function App() {
         </header>
       )}
 
-      {/* currentPage එක 'login' නම් Login page එක පෙන්වනවා */}
+      {/* HOME PAGE */}
       {currentPage === 'login' && (
         <Login onBack={() => setCurrentPage('home')} />
+      )}
+      
+    {/* REGISTER PAGE */}
+      {currentPage === 'register' && (
+
+        <Register
+          onBack={() => setCurrentPage('home')}
+          onSelectRole={(role)=>{
+            if (role === 'donor') {
+              setCurrentPage ('donor-register')
+            }
+            else if (role === 'hospital'){
+              setCurrentPage ('hospital-register')
+            }
+            else if (role === 'admin') {
+              setCurrentPage ('admin-register')
+            }
+          }}
+        />
+      )}
+     {/* DONOR REGISTRATION PAGE */}
+     {currentPage === 'donor-register' && (
+       <DonorRegister />
+      )}
+       {/* HOSPITAL STAFF REGISTRATION PAGE */}
+      {currentPage === 'hospital-register' && (
+        <HospitalRegister />
       )}
     </div>
   )

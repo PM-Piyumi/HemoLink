@@ -1,0 +1,236 @@
+
+/* HemoLink Hospital Registration */
+
+.hospital-register-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(
+    135deg,
+    #fff1f3,
+    #ffdce2,
+    #fff5f6
+  );
+  font-family: Arial, sans-serif;
+}
+
+/* Main Card */
+
+.hospital-register-container {
+  max-width: 850px;
+  margin: auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid #f4d1d7;
+  border-top: 5px solid #c8102e;
+  box-shadow: 0 12px 40px rgba(133, 0, 14, 0.16);
+}
+
+/* Heading */
+
+.hospital-register-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.hospital-register-heading h1 {
+  color: #111111;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.hospital-register-heading h1 span {
+  color: #c8102e;
+}
+
+.hospital-register-heading h2 {
+  margin-top: 20px;
+  color: #a90015;
+  font-size: 29px;
+}
+
+.hospital-register-heading p {
+  color: #666666;
+  margin-top: 10px;
+}
+
+/* Section Titles */
+
+.hospital-register-container h3 {
+  color: #a90015;
+  font-size: 20px;
+  border-bottom: 2px solid #f1c5cd;
+  padding-bottom: 12px;
+  margin: 30px 0 20px;
+}
+
+/* Form Layout */
+
+.hospital-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.hospital-input {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.hospital-input.full {
+  grid-column: 1 / -1;
+}
+
+.hospital-input label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #292929;
+}
+
+/* Input Fields */
+
+.hospital-input input,
+.hospital-input select,
+.hospital-input textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d9bfc4;
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+  background: #fffdfd;
+  color: #333333;
+  transition: 0.3s;
+}
+
+.hospital-input input:focus,
+.hospital-input select:focus,
+.hospital-input textarea:focus {
+  border-color: #c8102e;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
+}
+
+.hospital-input input::placeholder,
+.hospital-input textarea::placeholder {
+  color: #999999;
+}
+
+.hospital-input textarea {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* Consent */
+
+.hospital-consent {
+  margin-top: 28px;
+  padding: 16px;
+  background: #fff3f5;
+  border: 1px solid #f1c5cd;
+  border-radius: 10px;
+}
+
+.hospital-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #444444;
+  font-size: 14px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.hospital-consent input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #c8102e;
+  flex-shrink: 0;
+}
+
+/* Submit Button */
+
+.hospital-submit {
+  width: 100%;
+  margin-top: 30px;
+  padding: 16px;
+  border: 2px solid #85000e;
+  border-radius: 10px;
+  background: linear-gradient(
+    135deg,
+    #c8102e,
+    #85000e
+  );
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 12px rgba(133, 0, 14, 0.18);
+}
+
+.hospital-submit:hover {
+  background: #65000a;
+  border-color: #65000a;
+  transform: translateY(-2px);
+}
+
+/* Back Link */
+
+.hospital-back {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.hospital-back a {
+  color: #c8102e;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hospital-back a:hover {
+  color: #85000e;
+  text-decoration: underline;
+}
+
+/* Note */
+
+.hospital-note {
+  text-align: center;
+  color: #777777;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+  .hospital-register-page {
+    padding: 25px 12px;
+  }
+
+  .hospital-register-container {
+    padding: 25px 18px;
+    border-radius: 16px;
+  }
+
+  .hospital-register-heading h1 {
+    font-size: 27px;
+  }
+
+  .hospital-register-heading h2 {
+    font-size: 24px;
+  }
+
+  .hospital-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hospital-input.full {
+    grid-column: auto;
+  }
+}
