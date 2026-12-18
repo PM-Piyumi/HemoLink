@@ -4,6 +4,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import DonorRegister from './pages/DonorRegister'
 import HospitalRegister from './pages/HospitalRegister'
+import AdminRegister from './pages/AdminRegister'
 
 function App() {
   // දැනට ඉන්නේ මොන page එකේද කියලා මතක තියාගන්නවා (මුලින්ම 'home')
@@ -73,6 +74,9 @@ function App() {
       {currentPage === 'hospital-register' && (
         <HospitalRegister />
       )}
+      {currentPage === 'admin-register' && (
+  <AdminRegister />
+       )}
     </div>
   )
 }

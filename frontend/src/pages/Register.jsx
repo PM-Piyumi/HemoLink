@@ -13,7 +13,7 @@ function Register({ onBack, onSelectRole }) {
   } 
     
     else if (role === "admin") {
-      alert("Admin Registration is restricted.");
+      onSelectRole("admin");
     }
   };
 
