@@ -7,29 +7,28 @@ import HospitalRegister from './pages/HospitalRegister'
 import AdminRegister from './pages/AdminRegister'
 
 function App() {
-  // දැනට ඉන්නේ මොන page එකේද කියලා මතක තියාගන්නවා (මුලින්ම 'home')
   const [currentPage, setCurrentPage] = useState('home')
 
   return (
-    <div className="container">
+    <div className="app-wrapper">
       {/* උඩින්ම තියෙන Navigation Bar එක */}
       {currentPage !== 'register' && (
-      <nav className="navbar">
-        <h1 className="logo" style={{ cursor: 'pointer' }} onClick={() => setCurrentPage('home')}>
-          🩸 HemoLink
-        </h1>
-        <div className="nav-links">
-          <button className="btn-outline" onClick={() => setCurrentPage('login')}>
-            Login
-          </button>
-          <button className="btn-primary"
-            onClick={() => setCurrentPage('register')}
-            >
-            Register as Donor</button>
-        </div>
-      </nav>
+        <nav className="navbar">
+          <h1 className="logo" style={{ cursor: 'pointer' }} onClick={() => setCurrentPage('home')}>
+            🩸 HemoLink
+          </h1>
+          <div className="nav-links">
+            <button className="btn-outline" onClick={() => setCurrentPage('login')}>
+              Login
+            </button>
+            <button className="btn-primary" onClick={() => setCurrentPage('register')}>
+              Register
+            </button>
+          </div>
+        </nav>
       )}
-      {/* currentPage එක 'home' නම් Home page එක පෙන්වනවා */}
+
+      {/* HOME PAGE */}
       {currentPage === 'home' && (
         <header className="hero">
           <h2>Emergency Blood & Platelet Donor Platform</h2>
@@ -43,40 +42,35 @@ function App() {
         </header>
       )}
 
-      {/* HOME PAGE */}
+      {/* LOGIN PAGE */}
       {currentPage === 'login' && (
         <Login onBack={() => setCurrentPage('home')} />
       )}
-      
-    {/* REGISTER PAGE */}
-      {currentPage === 'register' && (
 
+      {/* REGISTER ROLE SELECTION PAGE */}
+      {currentPage === 'register' && (
         <Register
           onBack={() => setCurrentPage('home')}
-          onSelectRole={(role)=>{
-            if (role === 'donor') {
-              setCurrentPage ('donor-register')
-            }
-            else if (role === 'hospital'){
-              setCurrentPage ('hospital-register')
-            }
-            else if (role === 'admin') {
-              setCurrentPage ('admin-register')
-            }
+          onSelectRole={(role) => {
+            if (role === 'donor') setCurrentPage('donor-register')
+            else if (role === 'hospital') setCurrentPage('hospital-register')
+            else if (role === 'admin') setCurrentPage('admin-register')
           }}
         />
       )}
-     {/* DONOR REGISTRATION PAGE */}
-     {currentPage === 'donor-register' && (
-       <DonorRegister />
+
+      {/* DONOR / HOSPITAL / ADMIN REGISTRATION PAGES */}
+      {(currentPage === 'donor-register' || currentPage === 'hospital-register' || currentPage === 'admin-register') && (
+        <div style={{ padding: '15px 40px 0' }}>
+          <button className="btn-outline" onClick={() => setCurrentPage('register')}>
+            ← Back to Role Selection
+          </button>
+        </div>
       )}
-       {/* HOSPITAL STAFF REGISTRATION PAGE */}
-      {currentPage === 'hospital-register' && (
-        <HospitalRegister />
-      )}
-      {currentPage === 'admin-register' && (
-  <AdminRegister />
-       )}
+
+      {currentPage === 'donor-register' && <DonorRegister />}
+      {currentPage === 'hospital-register' && <HospitalRegister />}
+      {currentPage === 'admin-register' && <AdminRegister />}
     </div>
   )
 }
