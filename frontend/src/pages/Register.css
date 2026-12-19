@@ -1,0 +1,291 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.register-page {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #fff5f6,
+    #ffe1e7,
+    #fffafa
+  );
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+
+.register-navbar {
+  min-height: 95px;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  box-shadow: 0 3px 15px rgba(150, 0, 20, 0.1);
+  gap: 20px;
+}
+
+/* Logo */
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  font-size: 42px;
+}
+
+.brand-logo h2 {
+  font-size: 29px;
+  color: #111111;
+}
+
+.brand-logo h2 span {
+  color: #c8102e;
+}
+
+.brand-logo p {
+  font-size: 11px;
+  color: #444444;
+}
+
+/* Navigation Links */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #222222;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #c8102e;
+}
+
+/* Navbar Buttons */
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-buttons button {
+  padding: 12px 22px;
+  border-radius: 9px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Login Button - Red Outline */
+
+.nav-buttons .login-button {
+  background: #ffffff;
+  color: #c8102e;
+  border: 2px solid #c8102e;
+}
+
+.nav-buttons .login-button:hover {
+  background: #c8102e;
+  color: #ffffff;
+}
+
+/* Register Button - Red Background */
+
+.nav-buttons .register-button {
+  background: #c8102e;
+  color: #ffffff;
+  border: 2px solid #c8102e;
+}
+
+.nav-buttons .register-button:hover {
+  background: #a90015;
+  border-color: #a90015;
+}
+
+/* Main Section */
+
+.register-main {
+  max-width: 1300px;
+  margin: auto;
+  padding: 65px 30px;
+}
+
+.register-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.register-heading h1 {
+  font-size: 48px;
+  color: #111111;
+  margin-bottom: 15px;
+}
+
+.register-heading h1 span {
+  color: #c8102e;
+}
+
+.register-heading p {
+  font-size: 21px;
+  color: #555555;
+}
+
+/* Role Cards */
+
+.role-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.role-card {
+  min-height: 410px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  padding: 35px 25px;
+  border: 1px solid #f3d5d9;
+  box-shadow: 0 10px 25px rgba(150, 0, 20, 0.12);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.role-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(150, 0, 20, 0.2);
+}
+
+.role-icon {
+  font-size: 75px;
+  margin-bottom: 20px;
+}
+
+.role-card h2 {
+  font-size: 25px;
+  margin-bottom: 20px;
+  color: #171717;
+}
+
+.role-card p {
+  color: #555555;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 80px;
+  margin-bottom: 25px;
+}
+
+.role-card button {
+  width: 100%;
+  max-width: 230px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ed1727, #a90015);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: auto;
+  transition: 0.3s;
+}
+
+.role-card button:hover {
+  background: #85000e;
+  transform: scale(1.04);
+}
+
+/* Login Link */
+
+.login-link {
+  text-align: center;
+  margin-top: 45px;
+  color: #555555;
+}
+
+.login-link a {
+  color: #c8102e;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1050px) {
+
+  .register-navbar {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 850px) {
+
+  .register-navbar {
+    justify-content: center;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .role-container {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    margin: auto;
+  }
+
+  .register-heading h1 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 450px) {
+
+  .register-main {
+    padding: 40px 18px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .nav-buttons button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  
+}

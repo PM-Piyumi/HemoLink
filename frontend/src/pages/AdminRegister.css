@@ -1,0 +1,364 @@
+
+/* 
+   HemoLink Premium Admin Registration
+ */
+
+.admin-register-page {
+  min-height: 100vh;
+  padding: 45px 20px;
+  background:
+    radial-gradient(circle at top left, #ffe1e7, transparent 40%),
+    linear-gradient(135deg, #fff4f6, #ffdce3, #fffafa);
+  font-family: Arial, sans-serif;
+}
+
+/* Main Container */
+
+.admin-register-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 42px;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #f1d0d6;
+  border-top: 6px solid #85000e;
+  box-shadow: 0 15px 45px rgba(133, 0, 14, 0.15);
+}
+
+/* Header */
+
+.admin-header {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.admin-logo-icon {
+  font-size: 42px;
+}
+
+.admin-logo h1 {
+  font-size: 35px;
+  color: #171717;
+}
+
+.admin-logo h1 span {
+  color: #c8102e;
+}
+
+.admin-security-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 17px;
+  border-radius: 30px;
+  background: #fff0f2;
+  color: #85000e;
+  border: 1px solid #f1c5cd;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.admin-header h2 {
+  font-size: 32px;
+  color: #85000e;
+  margin-bottom: 10px;
+}
+
+.admin-header p {
+  font-size: 15px;
+  color: #666666;
+}
+
+.admin-header-line {
+  height: 2px;
+  width: 100%;
+  margin-top: 28px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #c8102e,
+    transparent
+  );
+}
+
+/* Section Headings */
+
+.admin-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 32px 0 22px;
+  padding-bottom: 13px;
+  border-bottom: 2px solid #f3d4da;
+}
+
+.admin-section-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0f2;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.admin-section-heading h3 {
+  color: #a90015;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.admin-section-heading p {
+  color: #888888;
+  font-size: 12px;
+}
+
+/* Form Grid */
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.admin-input {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.admin-input.full {
+  grid-column: 1 / -1;
+}
+
+.admin-input label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333333;
+}
+
+/* Inputs */
+
+.admin-input input,
+.admin-input select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddc8cc;
+  border-radius: 10px;
+  outline: none;
+  background: #fffdfd;
+  font-size: 14px;
+  color: #333333;
+  transition: 0.3s;
+}
+
+.admin-input input:focus,
+.admin-input select:focus {
+  border-color: #c8102e;
+  box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
+  background: #ffffff;
+}
+
+.admin-input input::placeholder {
+  color: #aaaaaa;
+}
+
+/* Password */
+
+.admin-password-wrapper {
+  position: relative;
+}
+
+.admin-password-wrapper input {
+  padding-right: 70px;
+}
+
+.admin-eye-button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #a90015;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin-eye-button:hover {
+  color: #65000a;
+}
+
+/* Password Strength */
+
+.admin-strength {
+  margin-top: 2px;
+}
+
+.admin-strength-bars {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.admin-strength-bars span {
+  height: 5px;
+  flex: 1;
+  border-radius: 5px;
+  background: #e8dfe1;
+}
+
+.admin-strength-bars .strength-active {
+  background: #c8102e;
+}
+
+.admin-strength-bars .strength-4 {
+  background: #287c48;
+}
+
+.admin-strength small {
+  color: #777777;
+  font-size: 11px;
+}
+
+/* Authorization Note */
+
+.admin-field-note {
+  color: #85000e;
+  font-size: 12px;
+}
+
+/* Security Declaration */
+
+.admin-security-box {
+  margin-top: 32px;
+  padding: 20px;
+  background: linear-gradient(135deg, #fff4f6, #ffe8ec);
+  border: 1px solid #f0c6ce;
+  border-radius: 14px;
+}
+
+.admin-security-title {
+  color: #85000e;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.admin-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #444444;
+  font-size: 13px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.admin-consent input {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  accent-color: #c8102e;
+  flex-shrink: 0;
+}
+
+/* Submit Button */
+
+.admin-submit {
+  width: 100%;
+  margin-top: 30px;
+  padding: 17px;
+  border: 2px solid #85000e;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #c8102e, #85000e);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 15px rgba(133, 0, 14, 0.18);
+}
+
+.admin-submit:hover {
+  background: #65000a;
+  border-color: #65000a;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(133, 0, 14, 0.25);
+}
+
+/* Login Link */
+
+.admin-login-link {
+  text-align: center;
+  margin-top: 25px;
+  color: #666666;
+  font-size: 14px;
+}
+
+.admin-login-link a {
+  color: #c8102e;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.admin-login-link a:hover {
+  color: #85000e;
+  text-decoration: underline;
+}
+
+/* Footer */
+
+.admin-footer {
+  text-align: center;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid #f1dce0;
+  color: #999999;
+  font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+
+  .admin-register-page {
+    padding: 20px 12px;
+  }
+
+  .admin-register-container {
+    padding: 25px 18px;
+    border-radius: 17px;
+  }
+
+  .admin-header h2 {
+    font-size: 25px;
+  }
+
+  .admin-logo h1 {
+    font-size: 29px;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-input.full {
+    grid-column: auto;
+  }
+
+  .admin-section-heading h3 {
+    font-size: 17px;
+  }
+}
