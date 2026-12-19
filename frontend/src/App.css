@@ -5,10 +5,12 @@
   font-family: Arial, sans-serif;
 }
 
-.container {
+.app-wrapper {
+  width: 100%;
   min-height: 100vh;
   background-color: #f9fafb;
 }
+
 
 .navbar {
   display: flex;
