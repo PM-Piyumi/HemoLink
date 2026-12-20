@@ -5,6 +5,7 @@ import Register from './pages/Register'
 import DonorRegister from './pages/DonorRegister'
 import HospitalRegister from './pages/HospitalRegister'
 import AdminRegister from './pages/AdminRegister'
+import HospitalDashboard from './pages/HospitalDashboard'
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home')
@@ -18,6 +19,9 @@ function App() {
             🩸 HemoLink
           </h1>
           <div className="nav-links">
+            <button className="btn-outline" onClick={() => setCurrentPage('hospital-dashboard')}>
+              🏥 Hospital Portal
+            </button>
             <button className="btn-outline" onClick={() => setCurrentPage('login')}>
               Login
             </button>
@@ -71,6 +75,11 @@ function App() {
       {currentPage === 'donor-register' && <DonorRegister />}
       {currentPage === 'hospital-register' && <HospitalRegister />}
       {currentPage === 'admin-register' && <AdminRegister />}
+
+      {/* HOSPITAL DASHBOARD PAGE */}
+      {currentPage === 'hospital-dashboard' && (
+        <HospitalDashboard onBack={() => setCurrentPage('home')} />
+      )}
     </div>
   )
 }
