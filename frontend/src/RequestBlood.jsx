@@ -2,19 +2,29 @@ import { useState, useEffect } from 'react'
 import './RequestBlood.css'
 
 function RequestBlood({ onBack }) {
-  const [timeLeft, setTimeLeft] = useState(14 * 60 + 32)
+  const initialTime = 14 * 60 + 32
+
+  const [timeLeft, setTimeLeft] = useState(initialTime)
   const [status, setStatus] = useState('pending')
   const [activeMenu, setActiveMenu] = useState('Requests')
 
+  // Countdown timer
   useEffect(() => {
     if (status !== 'pending') return
 
     const timer = setInterval(() => {
-      setTimeLeft(prev => prev > 0 ? prev - 1 : 0)
+      setTimeLeft(prev => Math.max(prev - 1, 0))
     }, 1000)
 
     return () => clearInterval(timer)
   }, [status])
+
+  // Stop the request when the timer expires
+  useEffect(() => {
+    if (timeLeft === 0 && status === 'pending') {
+      setStatus('expired')
+    }
+  }, [timeLeft, status])
 
   const minutes = Math.floor(timeLeft / 60)
   const seconds = String(timeLeft % 60).padStart(2, '0')
@@ -29,7 +39,9 @@ function RequestBlood({ onBack }) {
     { icon: '⚙', name: 'Settings' }
   ]
 
+  // Reset request and timer
   const resetRequest = () => {
+    setTimeLeft(initialTime)
     setStatus('pending')
     setActiveMenu('Requests')
   }
@@ -40,10 +52,13 @@ function RequestBlood({ onBack }) {
       {/* SIDEBAR */}
       <aside className="rb-sidebar">
 
-        {/* Back Button */}
-<button className="back-button" onClick={() => window.history.back()}>
-  ← 
-</button>
+        <button
+          className="back-button"
+          onClick={onBack}
+          aria-label="Back to dashboard"
+        >
+          ←
+        </button>
 
         <div className="rb-logo">
           <span className="rb-drop">♥</span>
@@ -52,8 +67,9 @@ function RequestBlood({ onBack }) {
 
         <div className="rb-user">
           <div className="rb-avatar">●</div>
+
           <div>
-            <h4>Hi, </h4>
+            <h4>Hi, Donor</h4>
             <span>Donor</span>
           </div>
         </div>
@@ -82,6 +98,7 @@ function RequestBlood({ onBack }) {
       {/* MAIN CONTENT */}
       <main className="rb-main">
 
+        {/* PENDING REQUEST */}
         {status === 'pending' && (
           <>
             <header className="rb-header">
@@ -93,16 +110,23 @@ function RequestBlood({ onBack }) {
             <section className="rb-card">
 
               <div className="rb-card-top">
-                <span className="rb-badge">EMERGENCY</span>
+                <span className="rb-badge">
+                  EMERGENCY
+                </span>
+
                 <span className="rb-expiry">
                   Expires in {minutes}:{seconds}
                 </span>
               </div>
 
               <h2>Platelets needed: A+</h2>
-              <p className="rb-hospital">Matara General Hospital</p>
+
+              <p className="rb-hospital">
+                Matara General Hospital
+              </p>
 
               <div className="rb-info-grid">
+
                 <div className="rb-info-box">
                   <span>Distance</span>
                   <h3>3.2 km</h3>
@@ -117,10 +141,12 @@ function RequestBlood({ onBack }) {
                   <span>Request ID</span>
                   <h3>#REQ-0412</h3>
                 </div>
+
               </div>
 
               <div className="rb-privacy">
                 <strong>🔒 Privacy shield is active</strong>
+
                 <p>
                   Hospital staff see only your masked ID
                   (Donor #D-4821) until you accept.
@@ -137,15 +163,19 @@ function RequestBlood({ onBack }) {
               <div className="rb-matching-content">
 
                 <div className="rb-score-section">
+
                   <div className="rb-circle">
                     <div className="rb-circle-inner">
                       <h2>92%</h2>
                     </div>
                   </div>
+
                   <p>Match score</p>
+
                 </div>
 
                 <div className="rb-reasons">
+
                   <div className="rb-reason">
                     <span>✓</span>
                     <p>Blood group A+ is compatible</p>
@@ -163,11 +193,16 @@ function RequestBlood({ onBack }) {
 
                   <div className="rb-reason">
                     <span>✓</span>
-                    <p>Eligibility information requires hospital confirmation</p>
+                    <p>
+                      Eligibility information requires
+                      hospital confirmation
+                    </p>
                   </div>
+
                 </div>
 
               </div>
+
             </section>
 
             {/* ACTION BUTTONS */}
@@ -191,157 +226,142 @@ function RequestBlood({ onBack }) {
           </>
         )}
 
-        {/* ACCEPTED INTERFACE */}
-        {status === 'accepted' && (
+        {/* ACCEPTED / DECLINED / EXPIRED RESULT */}
+        {status !== 'pending' && (
           <div className="rb-result-page">
 
             <div className="rb-result-card">
 
-              <div className="rb-result-icon accepted-icon">
-                ✓
+              {/* Result Icon */}
+              <div
+                className={`rb-result-icon ${
+                  status === 'accepted'
+                    ? 'accepted-icon'
+                    : 'declined-icon'
+                }`}
+              >
+                {status === 'accepted' ? '✓' : '✕'}
               </div>
 
-              <span className="rb-result-label accepted-label">
-                REQUEST ACCEPTED
-              </span>
-
-              <h1>Thank You,   </h1>
-
-              <p className="rb-result-description">
-                You have successfully accepted the emergency request.
-                Your willingness to help is appreciated.
+              {/* Result Label */}
+              <p
+                className={`rb-result-label ${
+                  status === 'accepted'
+                    ? 'accepted-label'
+                    : 'declined-label'
+                }`}
+              >
+                REQUEST {status.toUpperCase()}
               </p>
 
+              <h1>
+                {status === 'accepted'
+                  ? 'Thank You!'
+                  : status === 'declined'
+                  ? 'Request Declined'
+                  : 'Request Expired'}
+              </h1>
+
+              <p className="rb-result-description">
+                {status === 'accepted'
+                  ? 'You have successfully accepted the emergency request. Your willingness to help is appreciated.'
+                  : status === 'declined'
+                  ? 'You have declined this emergency request.'
+                  : 'The time limit for this emergency request has ended.'}
+              </p>
+
+              {/* Request Details */}
               <div className="rb-result-details">
-                <div>
+
+                <h3>Request Details</h3>
+
+                <div className="rb-detail-row">
                   <span>Request ID</span>
                   <strong>#REQ-0412</strong>
                 </div>
 
-                <div>
+                <div className="rb-detail-row">
                   <span>Hospital</span>
                   <strong>Matara General Hospital</strong>
                 </div>
 
-                <div>
+                <div className="rb-detail-row">
                   <span>Blood Component</span>
                   <strong>Platelets</strong>
                 </div>
 
-                <div>
+                <div className="rb-detail-row">
                   <span>Blood Group</span>
                   <strong>A+</strong>
                 </div>
 
-                <div>
+                <div className="rb-detail-row">
                   <span>Units Requested</span>
                   <strong>2</strong>
                 </div>
 
-                <div>
+                <div className="rb-detail-row">
                   <span>Request Status</span>
-                  <strong className="accepted-text">Accepted</strong>
-                </div>
-              </div>
 
-              <div className="rb-next-step">
-                <strong>What happens next?</strong>
-                <p>
-                  This is a demonstration screen. In the real system,
-                  the hospital would review the response and contact
-                  the donor through an authorized channel.
-                </p>
-              </div>
-
-              <button
-                className="rb-result-primary"
-                onClick={onBack}
-              >
-                Go to Dashboard
-              </button>
-
-              <button
-                className="rb-result-secondary"
-                onClick={resetRequest}
-              >
-                Back to Requests
-              </button>
-
-            </div>
-          </div>
-        )}
-
-        {/* DECLINED INTERFACE */}
-        {status === 'declined' && (
-          <div className="rb-result-page">
-
-            <div className="rb-result-card">
-
-              <div className="rb-result-icon declined-icon">
-                ✕
-              </div>
-
-              <span className="rb-result-label declined-label">
-                REQUEST DECLINED
-              </span>
-
-              <h1>Request Declined</h1>
-
-              <p className="rb-result-description">
-                You have declined this emergency request.
-                Thank you for reviewing the request.
-              </p>
-
-              <div className="rb-result-details">
-
-                <div>
-                  <span>Request ID</span>
-                  <strong>#REQ-0412</strong>
-                </div>
-
-                <div>
-                  <span>Hospital</span>
-                  <strong>Matara General Hospital</strong>
-                </div>
-
-                <div>
-                  <span>Blood Component</span>
-                  <strong>Platelets</strong>
-                </div>
-
-                <div>
-                  <span>Blood Group</span>
-                  <strong>A+</strong>
-                </div>
-
-                <div>
-                  <span>Request Status</span>
-                  <strong className="declined-text">Declined</strong>
+                  <strong
+                    className={
+                      status === 'accepted'
+                        ? 'accepted-text'
+                        : 'declined-text'
+                    }
+                  >
+                    {status === 'accepted'
+                      ? 'Accepted'
+                      : status === 'declined'
+                      ? 'Declined'
+                      : 'Expired'}
+                  </strong>
                 </div>
 
               </div>
 
-              <div className="rb-decline-note">
-                <strong>No problem!</strong>
-                <p>
-                  You can continue using HemoLink and view
-                  other available requests.
-                </p>
+              {/* Next Step */}
+              {status === 'accepted' ? (
+                <div className="rb-next-step">
+                  <h3>What happens next?</h3>
+
+                  <p>
+                    This is a demonstration screen. In the
+                    real system, the hospital would review
+                    your response and contact you through
+                    an authorized channel.
+                  </p>
+                </div>
+              ) : (
+                <div className="rb-decline-note">
+                  <strong>Request update</strong>
+
+                  <p>
+                    {status === 'declined'
+                      ? 'Your response has been declined in this demonstration.'
+                      : 'This request is no longer available for acceptance.'}
+                  </p>
+                </div>
+              )}
+
+              {/* Navigation Buttons */}
+              <div className="rb-result-buttons">
+
+                <button
+                  className="rb-dashboard-btn"
+                  onClick={onBack}
+                >
+                  <span>⌂</span> Go to Dashboard
+                </button>
+
+                <button
+                  className="rb-requests-btn"
+                  onClick={resetRequest}
+                >
+                  <span>←</span> Back to Requests
+                </button>
+
               </div>
-
-              <button
-                className="rb-result-primary"
-                onClick={resetRequest}
-              >
-                View Requests Again
-              </button>
-
-              <button
-                className="rb-result-secondary"
-                onClick={onBack}
-              >
-                Go to Dashboard
-              </button>
 
             </div>
           </div>

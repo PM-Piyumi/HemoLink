@@ -1,5 +1,9 @@
+/*===GENERAL SETTINGS===*/
+.rb-dashboard,
+.rb-dashboard * {
+  box-sizing: border-box;
+}
 
-/* MAIN LAYOUT */
 .rb-dashboard {
   display: flex;
   min-height: 100vh;
@@ -9,7 +13,20 @@
   font-family: Arial, sans-serif;
 }
 
-/* SIDEBAR */
+.rb-dashboard h1,
+.rb-dashboard h2,
+.rb-dashboard h3,
+.rb-dashboard h4,
+.rb-dashboard p {
+  margin: 0;
+}
+
+.rb-dashboard button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/*===SIDEBAR===*/
 .rb-sidebar {
   width: 250px;
   min-height: 100vh;
@@ -21,70 +38,84 @@
   flex-shrink: 0;
 }
 
+/* Back Button */
+
 .back-button {
   background: transparent;
   border: none;
   color: #f1e7e9;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 600;
   cursor: pointer;
   margin-bottom: 15px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 8px;
 }
 
 .back-button:hover {
-  color: #070505;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
 }
+
+/* Logo */
 
 .rb-logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 45px;
+  margin-bottom: 35px;
 }
 
 .rb-logo h2 {
-  font-size: 21px;
+  font-size: 23px;
+  color: white;
 }
 
 .rb-drop {
-  font-size: 27px;
+  font-size: 30px;
+  color: white;
 }
+
+/* Donor Profile */
 
 .rb-user {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: rgba(255,255,255,0.14);
+  background: rgba(255, 255, 255, 0.14);
   padding: 12px;
   border-radius: 12px;
   margin-bottom: 25px;
 }
 
 .rb-avatar {
-  width: 35px;
-  height: 35px;
+  width: 38px;
+  height: 38px;
   background: #f5dfe2;
   color: #921c29;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .rb-user h4 {
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 4px;
+  color: white;
 }
 
 .rb-user span {
-  font-size: 11px;
+  font-size: 12px;
   color: #f0dadd;
 }
 
-/* MENU */
+/* Sidebar Menu */
+
 .rb-menu {
   display: flex;
   flex-direction: column;
@@ -96,24 +127,26 @@
   align-items: center;
   gap: 12px;
   padding: 12px;
-  font-size: 13px;
+  font-size: 14px;
   border-radius: 9px;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background 0.2s ease;
 }
 
 .rb-menu-item:hover,
 .rb-menu-item.rb-active {
-  background: rgba(255,255,255,0.20);
+  background: rgba(255, 255, 255, 0.20);
 }
 
 .rb-menu-item span {
-  font-size: 17px;
+  font-size: 19px;
 }
 
 .rb-menu-item p {
-  font-size: 13px;
+  font-size: 14px;
 }
+
+/* Logout Button */
 
 .rb-logout {
   margin-top: auto;
@@ -123,16 +156,24 @@
   border: none;
   text-align: left;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 14px;
+  border-radius: 9px;
 }
 
-/* MAIN CONTENT */
+.rb-logout:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+
+
+/* ===MAIN CONTENT=== */
 .rb-main {
   flex: 1;
+  min-width: 0;
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 30px 40px;
+  padding: 35px 40px;
 }
 
 .rb-header {
@@ -140,62 +181,73 @@
 }
 
 .rb-header h1 {
-  font-size: 27px;
-  margin-bottom: 5px;
+  font-size: 30px;
+  color: #292929;
+  margin-bottom: 7px;
 }
 
 .rb-header p {
-  font-size: 13px;
+  font-size: 15px;
   color: #858585;
 }
 
-/* CARDS */
+/* =================================
+   COMMON CARDS
+================================= */
+
 .rb-card {
   background: white;
   border-radius: 15px;
   padding: 25px 30px;
   margin-bottom: 18px;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.025);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
 }
 
-/* EMERGENCY */
+/* =================================
+   EMERGENCY REQUEST CARD
+================================= */
+
 .rb-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 18px;
+  gap: 10px;
 }
 
 .rb-badge {
   background: #fff0f1;
   color: #a51e2c;
-  padding: 6px 15px;
+  padding: 7px 15px;
   border-radius: 20px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: bold;
 }
 
 .rb-expiry {
-  font-size: 11px;
+  font-size: 13px;
   color: #a51e2c;
   font-weight: bold;
 }
 
 .rb-card > h2 {
-  font-size: 22px;
+  font-size: 23px;
   margin-bottom: 5px;
 }
 
 .rb-hospital {
   color: #888;
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 20px;
 }
 
-/* INFO GRID */
+/* =================================
+   REQUEST INFORMATION GRID
+================================= */
+
 .rb-info-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
   margin-bottom: 18px;
 }
@@ -208,16 +260,19 @@
 
 .rb-info-box span {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: #858585;
   margin-bottom: 6px;
 }
 
 .rb-info-box h3 {
-  font-size: 16px;
+  font-size: 18px;
+  color: #292929;
 }
 
-/* PRIVACY */
+
+
+/* ===PRIVACY SHIELD=== */
 .rb-privacy {
   background: #f0f4ff;
   border-radius: 12px;
@@ -226,18 +281,22 @@
 
 .rb-privacy strong {
   color: #274c91;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .rb-privacy p {
   color: #68748d;
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1.6;
   margin-top: 5px;
 }
 
-/* MATCHING */
+
+
+
+/* ===MATCHING CARD==== */
 .rb-matching > h2 {
-  font-size: 17px;
+  font-size: 19px;
   margin-bottom: 25px;
 }
 
@@ -254,42 +313,44 @@
   min-width: 140px;
 }
 
+/* Match Score Circle */
+
 .rb-circle {
-  width: 105px;
-  height: 105px;
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
   background: conic-gradient(
-    #279b67 0deg 331deg,
-    #f3d4d8 331deg 360deg
+    #279b67 0deg 331.2deg,
+    #f3d4d8 331.2deg 360deg
   );
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: rotate(-90deg);
 }
 
 .rb-circle-inner {
-  width: 82px;
-  height: 82px;
+  width: 86px;
+  height: 86px;
   background: white;
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
-  transform: rotate(90deg);
 }
 
 .rb-circle-inner h2 {
-  font-size: 20px;
+  font-size: 23px;
+  color: #292929;
 }
 
 .rb-score-section > p {
   color: #888;
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 12px;
 }
 
-/* MATCH REASONS */
+/* Match Reasons */
+
 .rb-reasons {
   display: flex;
   flex-direction: column;
@@ -303,25 +364,29 @@
 }
 
 .rb-reason span {
-  width: 19px;
-  height: 19px;
+  width: 22px;
+  height: 22px;
   background: #e8f6ee;
   color: #249c64;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: bold;
   flex-shrink: 0;
 }
 
 .rb-reason p {
-  font-size: 12px;
+  font-size: 14px;
   color: #444;
+  line-height: 1.5;
 }
 
-/* BUTTONS */
+/* =================================
+   ACCEPT / DECLINE BUTTONS
+================================= */
+
 .rb-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -332,10 +397,10 @@
 .rb-actions button {
   padding: 15px;
   border-radius: 10px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.2s;
+  transition: all 0.2s ease;
 }
 
 .rb-accept {
@@ -363,26 +428,232 @@
   cursor: not-allowed;
 }
 
-/* STATUS */
-.rb-message {
-  margin-top: 15px;
-  padding: 15px;
-  border-radius: 10px;
-  font-size: 13px;
+/* =================================
+   RESULT PAGE
+   ACCEPTED / DECLINED / EXPIRED
+================================= */
+
+.rb-result-page {
+  width: 100%;
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
 }
 
-.rb-message.accepted {
-  background: #edf8f1;
+.rb-result-card {
+  width: 100%;
+  max-width: 700px;
+  background: white;
+  border-radius: 18px;
+  padding: 35px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Result Icon */
+
+.rb-result-icon {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.accepted-icon {
+  background: #e5f7ed;
+  color: #239653;
+}
+
+.declined-icon {
+  background: #fff0f1;
+  color: #b51f2d;
+}
+
+/* Result Label */
+
+.rb-result-label {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.accepted-label {
+  background: #e8f7ee;
   color: #24824f;
 }
 
-.rb-message.declined {
+.declined-label {
   background: #fff0f1;
   color: #a51e2c;
 }
 
-/* RESPONSIVE */
+/* Result Heading */
+
+.rb-result-card h1 {
+  font-size: 30px;
+  margin: 8px 0 12px;
+  color: #292929;
+}
+
+.rb-result-description {
+  color: #858585;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+
+
+
+/* ===REQUEST DETAILS==== */
+.rb-result-details {
+  background: #fafafa;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.rb-result-details h3 {
+  color: #333;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.rb-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 14px;
+}
+
+.rb-detail-row:last-child {
+  border-bottom: none;
+}
+
+.rb-detail-row span {
+  color: #777;
+}
+
+.rb-detail-row strong {
+  color: #333;
+  text-align: right;
+  font-size: 14px;
+}
+
+.accepted-text {
+  color: #239653 !important;
+}
+
+.declined-text {
+  color: #b51f2d !important;
+}
+
+
+
+/* ===NEXT STEP / DECLINE NOT === */
+.rb-next-step,
+.rb-decline-note {
+  text-align: left;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.rb-next-step {
+  background: #f0f6ff;
+  border-left: 4px solid #4b82d1;
+}
+
+.rb-decline-note {
+  background: #fff4f4;
+  border-left: 4px solid #b51f2d;
+}
+
+.rb-next-step h3,
+.rb-decline-note strong {
+  color: #333;
+  font-size: 15px;
+}
+
+.rb-next-step p,
+.rb-decline-note p {
+  color: #68748d;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 7px;
+}
+
+
+
+/* ===RESULT NAVIGATION BUTTONS==== */
+.rb-result-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 15px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.rb-result-buttons button {
+  flex: 1;
+  min-width: 180px;
+  padding: 14px 20px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rb-dashboard-btn {
+  background: #8f1d2c;
+  color: white;
+  border: 1px solid #8f1d2c;
+}
+
+.rb-dashboard-btn:hover {
+  background: #701522;
+  transform: translateY(-2px);
+}
+
+.rb-requests-btn {
+  background: white;
+  color: #8f1d2c;
+  border: 1px solid #8f1d2c;
+}
+
+.rb-requests-btn:hover {
+  background: #fff0f2;
+  transform: translateY(-2px);
+}
+
+.rb-result-buttons button span {
+  margin-right: 7px;
+}
+
+
+
+
+/* ===TABLET RESPONSIVE=== */
 @media (max-width: 768px) {
+
   .rb-sidebar {
     width: 75px;
     padding: 20px 10px;
@@ -390,12 +661,12 @@
 
   .rb-logo {
     justify-content: center;
+    margin-bottom: 25px;
   }
 
   .rb-logo h2,
   .rb-user > div:last-child,
-  .rb-menu-item p,
-  .rb-logout {
+  .rb-menu-item p {
     display: none;
   }
 
@@ -409,22 +680,82 @@
     padding: 13px 5px;
   }
 
+  .rb-logout {
+    font-size: 11px;
+    text-align: center;
+    padding: 8px 0;
+  }
+
   .rb-main {
     padding: 25px 15px;
   }
+
+  .rb-header h1 {
+    font-size: 26px;
+  }
+
+  .rb-matching-content {
+    gap: 25px;
+  }
+
+  .rb-result-page {
+    padding: 20px 5px;
+  }
+
+  .rb-result-card {
+    padding: 28px 22px;
+  }
+
 }
 
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
 @media (max-width: 500px) {
+
+  .rb-sidebar {
+    width: 60px;
+    padding: 15px 5px;
+  }
+
+  .rb-main {
+    padding: 20px 10px;
+  }
+
+  .rb-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
   .rb-header h1 {
     font-size: 22px;
+  }
+
+  .rb-header p {
+    font-size: 13px;
   }
 
   .rb-card {
     padding: 20px 15px;
   }
 
+  .rb-card > h2 {
+    font-size: 19px;
+  }
+
+  .rb-card-top {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
   .rb-info-grid {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .rb-info-box {
+    padding: 12px;
   }
 
   .rb-matching-content {
@@ -436,211 +767,55 @@
     width: 100%;
   }
 
-  .rb-actions {
-    grid-template-columns: 1fr;
+  .rb-reason p {
+    font-size: 12px;
   }
 
-  /* RESULT PAGE */
-.rb-result-page {
-  width: 100%;
-  min-height: 75vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px 10px;
-}
+  .rb-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
 
-.rb-result-card {
-  width: 100%;
-  max-width: 650px;
-  background: white;
-  border-radius: 18px;
-  padding: 40px;
-  text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-}
+  .rb-result-page {
+    min-height: auto;
+    padding: 10px 0;
+  }
 
-/* RESULT ICON */
-.rb-result-icon {
-  width: 85px;
-  height: 85px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 20px;
-  font-size: 42px;
-  font-weight: bold;
-}
-
-.accepted-icon {
-  background: #e8f7ee;
-  color: #249b61;
-}
-
-.declined-icon {
-  background: #fff0f1;
-  color: #b51f2d;
-}
-
-/* RESULT LABEL */
-.rb-result-label {
-  display: inline-block;
-  padding: 7px 16px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-  margin-bottom: 18px;
-}
-
-.accepted-label {
-  background: #e8f7ee;
-  color: #24824f;
-}
-
-.declined-label {
-  background: #fff0f1;
-  color: #a51e2c;
-}
-
-/* RESULT TEXT */
-.rb-result-card h1 {
-  font-size: 27px;
-  margin-bottom: 12px;
-  color: #292929;
-}
-
-.rb-result-description {
-  color: #858585;
-  font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 28px;
-}
-
-/* RESULT DETAILS */
-.rb-result-details {
-  background: #f8f5f5;
-  border-radius: 12px;
-  padding: 20px;
-  text-align: left;
-  margin-bottom: 20px;
-}
-
-.rb-result-details div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  padding: 13px 0;
-  border-bottom: 1px solid #e9e2e2;
-}
-
-.rb-result-details div:last-child {
-  border-bottom: none;
-}
-
-.rb-result-details span {
-  color: #858585;
-  font-size: 12px;
-}
-
-.rb-result-details strong {
-  font-size: 12px;
-  color: #333;
-  text-align: right;
-}
-
-.accepted-text {
-  color: #249b61 !important;
-}
-
-.declined-text {
-  color: #b51f2d !important;
-}
-
-/* NEXT STEP */
-.rb-next-step,
-.rb-decline-note {
-  text-align: left;
-  padding: 17px;
-  border-radius: 10px;
-  margin-bottom: 22px;
-}
-
-.rb-next-step {
-  background: #eef4ff;
-  color: #274c91;
-}
-
-.rb-decline-note {
-  background: #fff4f4;
-  color: #a51e2c;
-}
-
-.rb-next-step strong,
-.rb-decline-note strong {
-  font-size: 13px;
-}
-
-.rb-next-step p,
-.rb-decline-note p {
-  font-size: 12px;
-  line-height: 1.7;
-  margin-top: 7px;
-  color: #68748d;
-}
-
-/* RESULT BUTTONS */
-.rb-result-primary,
-.rb-result-secondary {
-  width: 100%;
-  padding: 14px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.rb-result-primary {
-  background: #921c29;
-  color: white;
-  border: 1px solid #921c29;
-  margin-bottom: 12px;
-}
-
-.rb-result-primary:hover {
-  background: #741521;
-}
-
-.rb-result-secondary {
-  background: white;
-  color: #921c29;
-  border: 1px solid #921c29;
-}
-
-.rb-result-secondary:hover {
-  background: #fff0f1;
-}
-
-/* RESULT RESPONSIVE */
-@media (max-width: 600px) {
   .rb-result-card {
-    padding: 25px 17px;
+    padding: 25px 12px;
   }
 
   .rb-result-card h1 {
-    font-size: 22px;
+    font-size: 24px;
   }
 
-  .rb-result-details div {
+  .rb-result-description {
+    font-size: 12px;
+  }
+
+  .rb-result-details {
+    padding: 12px;
+  }
+
+  .rb-detail-row {
     align-items: flex-start;
+    gap: 10px;
   }
 
-  .rb-result-details span,
-  .rb-result-details strong {
+  .rb-detail-row span,
+  .rb-detail-row strong {
     font-size: 11px;
   }
-}
+
+  .rb-result-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rb-result-buttons button {
+    width: 100%;
+    min-width: 0;
+    flex: auto;
+  }
+
 }
