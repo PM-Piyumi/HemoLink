@@ -6,6 +6,7 @@ import DonorRegister from './pages/DonorRegister'
 import HospitalRegister from './pages/HospitalRegister'
 import AdminRegister from './pages/AdminRegister'
 import HospitalDashboard from './pages/HospitalDashboard'
+import AdminDashboard from './pages/AdminDashboard'
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home')
@@ -28,6 +29,9 @@ function App() {
             <button className="btn-primary" onClick={() => setCurrentPage('register')}>
               Register
             </button>
+            <button className="btn-outline"onClick={() => setCurrentPage('admin-dashboard')}>
+              Admin Dashboard
+           </button>
           </div>
         </nav>
       )}
@@ -80,8 +84,12 @@ function App() {
       {currentPage === 'hospital-dashboard' && (
         <HospitalDashboard onBack={() => setCurrentPage('home')} />
       )}
+      {/* ADMIN DASHBOARD PAGE */}
+      {currentPage === 'admin-dashboard' && (
+        <AdminDashboard />
+      )}
     </div>
   )
 }
-
+ 
 export default App
