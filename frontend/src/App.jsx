@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import './App.css'
 
@@ -16,7 +15,7 @@ function App() {
   return (
     <div className="app-wrapper">
 
-      {/* NAVIGATION BAR */}
+      {/* NAVIGATION BAR (කලින් විදිහටම 🩸 HemoLink) */}
       {currentPage !== 'register' &&
        currentPage !== 'request-blood' && (
 
@@ -67,60 +66,125 @@ function App() {
 
       {/* HOME PAGE */}
       {currentPage === 'home' && (
+        <main className="home-main">
 
-        <header className="hero">
+          <header className="hero">
+            <span className="hero-badge">
+              🩸 Geographical &amp; Compatibility-Driven Coordination
+            </span>
 
-          <h2>Emergency Blood & Platelet Donor Platform</h2>
+            <h2>Emergency Blood &amp; Platelet Donor Platform</h2>
 
-          <p>
-            Find compatible blood and platelet donors near you quickly during emergencies.
-          </p>
+            <p>
+              Find compatible blood and platelet donors near you quickly during emergencies
+              with smart distance matching, two-way privacy protection, and instant QR verification.
+            </p>
 
-          <div className="hero-buttons">
+            <div className="hero-buttons">
+              <button
+                className="btn-primary big-btn"
+                onClick={() => setCurrentPage('register')}
+              >
+                🔍 Find / Join as Donor
+              </button>
 
-            <button className="btn-primary big-btn">
-              🔍 Find a Donor
-            </button>
+              <button
+                className="btn-danger big-btn"
+                onClick={() => setCurrentPage('request-blood')}
+              >
+                🚨 Request Blood Now
+              </button>
+            </div>
 
-            <button
-              className="btn-danger big-btn"
-              onClick={() => setCurrentPage('request-blood')}
-            >
-              🚨 Request Blood Now
-            </button>
+            <div className="hero-highlights">
+              <div className="highlight-pill">📍 5–25 km Dynamic Radius</div>
+              <div className="highlight-pill">🔒 Two-Way Privacy Shield</div>
+              <div className="highlight-pill">📷 QR Donation Verification</div>
+              <div className="highlight-pill">📄 Instant PDF Receipts</div>
+            </div>
+          </header>
 
-          </div>
+          {/* PLATFORM PORTAL CARDS */}
+          <section className="portal-section">
+            <h3 className="section-title">Platform Portals</h3>
+            <p className="section-sub">
+              Choose a role below to explore the HemoLink emergency coordination workflows
+            </p>
 
-        </header>
+            <div className="portal-grid">
+              <div className="portal-card">
+                <div>
+                  <div className="portal-icon">🩸</div>
+                  <h4>Donor Portal</h4>
+                  <p>
+                    View matched emergency requests, check compatibility score,
+                    protect your identity until acceptance, and manage your digital donor card.
+                  </p>
+                </div>
+                <button
+                  className="btn-outline full-card-btn"
+                  onClick={() => setCurrentPage('request-blood')}
+                >
+                  Open Donor Requests →
+                </button>
+              </div>
+
+              <div className="portal-card">
+                <div>
+                  <div className="portal-icon">🏥</div>
+                  <h4>Hospital Representative</h4>
+                  <p>
+                    Monitor live donor responses (Accepted, Travelling, Viewed),
+                    verify donor QR cards on arrival, and download PDF donation receipts.
+                  </p>
+                </div>
+                <button
+                  className="btn-primary full-card-btn"
+                  onClick={() => setCurrentPage('hospital-dashboard')}
+                >
+                  Open Hospital Portal →
+                </button>
+              </div>
+
+              <div className="portal-card">
+                <div>
+                  <div className="portal-icon">🛡️</div>
+                  <h4>Account Registration</h4>
+                  <p>
+                    Register new Donor, Hospital Staff, or Super Administrator accounts
+                    with verified credentials and role-based access control.
+                  </p>
+                </div>
+                <button
+                  className="btn-outline full-card-btn"
+                  onClick={() => setCurrentPage('register')}
+                >
+                  Register Account →
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <footer className="app-footer">
+            <p>🩸 HemoLink • University of Ruhuna — Department of Information Technology</p>
+          </footer>
+
+        </main>
       )}
 
       {/* LOGIN PAGE */}
       {currentPage === 'login' && (
-        <Login
-          onBack={() => setCurrentPage('home')}
-        />
+        <Login onBack={() => setCurrentPage('home')} />
       )}
 
       {/* REGISTER ROLE SELECTION PAGE */}
       {currentPage === 'register' && (
-
         <Register
           onBack={() => setCurrentPage('home')}
-
           onSelectRole={(role) => {
-
-            if (role === 'donor') {
-              setCurrentPage('donor-register')
-            }
-
-            else if (role === 'hospital') {
-              setCurrentPage('hospital-register')
-            }
-
-            else if (role === 'admin') {
-              setCurrentPage('admin-register')
-            }
-
+            if (role === 'donor') setCurrentPage('donor-register')
+            else if (role === 'hospital') setCurrentPage('hospital-register')
+            else if (role === 'admin') setCurrentPage('admin-register')
           }}
         />
       )}
@@ -129,50 +193,33 @@ function App() {
       {(currentPage === 'donor-register' ||
         currentPage === 'hospital-register' ||
         currentPage === 'admin-register') && (
-
         <div style={{ padding: '15px 40px 0' }}>
-
           <button
             className="btn-outline"
             onClick={() => setCurrentPage('register')}
           >
             ← Back to Role Selection
           </button>
-
         </div>
       )}
 
       {/* DONOR REGISTER */}
-      {currentPage === 'donor-register' && (
-        <DonorRegister />
-      )}
+      {currentPage === 'donor-register' && <DonorRegister />}
 
       {/* HOSPITAL REGISTER */}
-      {currentPage === 'hospital-register' && (
-        <HospitalRegister />
-      )}
+      {currentPage === 'hospital-register' && <HospitalRegister />}
 
       {/* ADMIN REGISTER */}
-      {currentPage === 'admin-register' && (
-        <AdminRegister />
-      )}
+      {currentPage === 'admin-register' && <AdminRegister />}
 
       {/* HOSPITAL DASHBOARD */}
       {currentPage === 'hospital-dashboard' && (
-
-        <HospitalDashboard
-          onBack={() => setCurrentPage('home')}
-        />
-
+        <HospitalDashboard onBack={() => setCurrentPage('home')} />
       )}
 
       {/* EMERGENCY REQUEST PAGE */}
       {currentPage === 'request-blood' && (
-
-        <RequestBlood
-          onBack={() => setCurrentPage('home')}
-        />
-
+        <RequestBlood onBack={() => setCurrentPage('home')} />
       )}
 
     </div>
