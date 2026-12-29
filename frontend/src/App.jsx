@@ -7,6 +7,7 @@ import DonorRegister from './pages/DonorRegister'
 import HospitalRegister from './pages/HospitalRegister'
 import AdminRegister from './pages/AdminRegister'
 import HospitalDashboard from './pages/HospitalDashboard'
+import AdminDashboard from './pages/AdminDashboard'
 import RequestBlood from './RequestBlood'
 
 function App() {
@@ -58,7 +59,9 @@ function App() {
             >
               Register
             </button>
-
+            <button className="btn-outline"onClick={() => setCurrentPage('admin-dashboard')}>
+              Admin Dashboard
+           </button>
           </div>
 
         </nav>
@@ -216,6 +219,10 @@ function App() {
       {currentPage === 'hospital-dashboard' && (
         <HospitalDashboard onBack={() => setCurrentPage('home')} />
       )}
+      {/* ADMIN DASHBOARD PAGE */}
+      {currentPage === 'admin-dashboard' && (
+        <AdminDashboard />
+      )}
 
       {/* EMERGENCY REQUEST PAGE */}
       {currentPage === 'request-blood' && (
@@ -225,5 +232,5 @@ function App() {
     </div>
   )
 }
-
+ 
 export default App
