@@ -176,9 +176,18 @@ function App() {
       )}
 
       {/* LOGIN PAGE */}
-      {currentPage === 'login' && (
-        <Login onBack={() => setCurrentPage('home')} />
-      )}
+      
+   {currentPage === 'login' && (
+     <Login
+       onBack={() => setCurrentPage('home')}
+       onGoToRegister={() => setCurrentPage('register')}
+       onLoginSuccess={(selectedRole) => {
+         if (selectedRole === 'donor') setCurrentPage('request-blood')
+         else if (selectedRole === 'hospital') setCurrentPage('hospital-dashboard')
+         else if (selectedRole === 'admin') setCurrentPage('admin-dashboard')
+       }}
+     />
+   )}
 
       {/* REGISTER ROLE SELECTION PAGE */}
       {currentPage === 'register' && (
