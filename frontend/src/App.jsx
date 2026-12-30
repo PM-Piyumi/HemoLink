@@ -16,10 +16,8 @@ function App() {
   return (
     <div className="app-wrapper">
 
-      {/* NAVIGATION BAR (කලින් විදිහටම 🩸 HemoLink) */}
-      {currentPage !== 'register' &&
-       currentPage !== 'request-blood' && (
-
+      {/* NAVIGATION BAR (Register page එකටත් මේකම එනවා) */}
+      {currentPage !== 'request-blood' && (
         <nav className="navbar">
 
           <h1
@@ -48,6 +46,13 @@ function App() {
 
             <button
               className="btn-outline"
+              onClick={() => setCurrentPage('admin-dashboard')}
+            >
+              🛡️ Admin Dashboard
+            </button>
+
+            <button
+              className="btn-outline"
               onClick={() => setCurrentPage('login')}
             >
               Login
@@ -59,9 +64,7 @@ function App() {
             >
               Register
             </button>
-            <button className="btn-outline"onClick={() => setCurrentPage('admin-dashboard')}>
-              Admin Dashboard
-           </button>
+
           </div>
 
         </nav>
@@ -176,23 +179,23 @@ function App() {
       )}
 
       {/* LOGIN PAGE */}
-      
-   {currentPage === 'login' && (
-     <Login
-       onBack={() => setCurrentPage('home')}
-       onGoToRegister={() => setCurrentPage('register')}
-       onLoginSuccess={(selectedRole) => {
-         if (selectedRole === 'donor') setCurrentPage('request-blood')
-         else if (selectedRole === 'hospital') setCurrentPage('hospital-dashboard')
-         else if (selectedRole === 'admin') setCurrentPage('admin-dashboard')
-       }}
-     />
-   )}
+      {currentPage === 'login' && (
+        <Login
+          onBack={() => setCurrentPage('home')}
+          onGoToRegister={() => setCurrentPage('register')}
+          onLoginSuccess={(selectedRole) => {
+            if (selectedRole === 'donor') setCurrentPage('request-blood')
+            else if (selectedRole === 'hospital') setCurrentPage('hospital-dashboard')
+            else if (selectedRole === 'admin') setCurrentPage('admin-dashboard')
+          }}
+        />
+      )}
 
       {/* REGISTER ROLE SELECTION PAGE */}
       {currentPage === 'register' && (
         <Register
           onBack={() => setCurrentPage('home')}
+          onGoToLogin={() => setCurrentPage('login')}
           onSelectRole={(role) => {
             if (role === 'donor') setCurrentPage('donor-register')
             else if (role === 'hospital') setCurrentPage('hospital-register')
@@ -228,6 +231,7 @@ function App() {
       {currentPage === 'hospital-dashboard' && (
         <HospitalDashboard onBack={() => setCurrentPage('home')} />
       )}
+
       {/* ADMIN DASHBOARD PAGE */}
       {currentPage === 'admin-dashboard' && (
         <AdminDashboard />
@@ -241,5 +245,5 @@ function App() {
     </div>
   )
 }
- 
+
 export default App
